@@ -30,6 +30,30 @@
 The management screen is available at `/admin`. Its add/delete and travel
 request views require a configured admin login. Keep the `.env` file private.
 
+## Deploy on Render
+
+Create one **Web Service** for the repository, using the repository root as its
+root directory. Set the build command to `npm ci && npm run build` and the
+start command to `npm run server`. The server serves the built frontend from
+`dist` as well as the `/api` endpoints, so the app and API use the same Render
+URL. Render supplies `PORT`; do not set it manually. Use Node.js 20.19+ or
+22.12+.
+
+Add these environment variables in the Render service settings:
+
+- `NODE_ENV=production`
+- `SUPABASE_DB_URL`
+- `SUPABASE_URL`
+- `SUPABASEE_SERVICE_ROLE_KEY` (or `SUPABASE_SERVICE_ROLE_KEY`)
+- `SUPABASE_STORAGE_BUCKET`
+- `ADMIN_USERNAME`
+- `ADMIN_PASSWORD`
+- `ADMIN_SESSION_SECRET` (at least 32 characters)
+
+Before deploying, create the public Storage bucket and run the SQL migrations
+as described above. No frontend or backend URL variable is needed when both
+are served by this Web Service.
+
 ## Server layout
 
 - `server/index.js` starts the API and handles shutdown.
